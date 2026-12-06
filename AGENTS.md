@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Dual sidebar block (src/components/blocks/dual-sidebar)
+- Spec: the user's "Dual-Panel Sidebar Block: Build Plan (v4)"; work proceeds by its milestones (M1 core shell → M2 hardening → M3 Studio).
+- Custom rail + panel instead of nesting shadcn `Sidebar`: the hover overlay and two-panel layout fight shadcn's provider state; do not fork `components/ui/sidebar.tsx`.
+- Routing goes only through `SidebarRouter` (`router-adapter.tsx`); components never import a router, so the block moves between TanStack and react-router apps.
+- Menu content lives only in `nav-config.tsx`; adding a module/group/item must not touch components.
+- Mode-dependent visuals are CSS-only (`html[data-mode]`, `[data-hover-open]`, `rail-open:`/`rail-closed:`/`in-data-[mode=…]:` variants) so SSR and client markup match and the boot script in `__root.tsx` gives a correct first paint.
+- Colors come from `--sidebar-*` tokens in styles.css (incl. `--sidebar-primary-soft`, `--sidebar-primary-border`, `--sidebar-indicator`); no hex in components.
+- Rail opens on keyboard focus only (`:focus-visible`), never pointer focus: opening reflows items between mousedown and mouseup and swallows clicks.
+- Mode state machine is the pure `sidebarModeReducer`; tests in src/test/dual-sidebar.test.ts.
