@@ -1,15 +1,18 @@
 import type { ComponentType, ReactNode } from "react";
+import type { SchemePreference, SidebarAppearance } from "./appearance/types";
 
 export type SidebarMode = "expanded" | "hover" | "collapsed";
 export const SIDEBAR_MODES: readonly SidebarMode[] = ["expanded", "hover", "collapsed"];
 
 export type NavIconComponent = ComponentType<{ className?: string; strokeWidth?: number }>;
+export type IconKey = string;
+export type IconRef = IconKey | NavIconComponent;
 
 export type NavItem = {
   id: string;
   label: string;
   href: string;
-  icon?: NavIconComponent | undefined;
+  icon?: IconRef | undefined;
   external?: boolean | undefined;
   badge?: string | number | undefined;
   keywords?: string[] | undefined;
@@ -21,7 +24,7 @@ export type NavGroup = { id: string; label: string; items: NavItem[] };
 export type NavModule = {
   id: string;
   label: string;
-  icon: NavIconComponent;
+  icon: IconRef;
   href: string;
   /** Rendered uppercase as the rail section label. */
   section: string;
@@ -59,4 +62,7 @@ export type SidebarConfig = {
   /** default "dual-sidebar:mode:v1" */
   storageKey?: string | undefined;
   router: SidebarRouter;
+  appearance?: string | Partial<SidebarAppearance> | undefined;
+  scheme?: SchemePreference | undefined;
+  onAppearanceChange?: ((appearance: SidebarAppearance) => void) | undefined;
 };

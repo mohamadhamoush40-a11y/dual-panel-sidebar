@@ -15,7 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   DualSidebarShell,
   OrgBranchSwitcher,
-  getSidebarBootScript,
+  getAppearanceBootScript,
   sidebarConfig,
 } from "../components/blocks/dual-sidebar";
 
@@ -121,10 +121,11 @@ function RootShell({ children }: { children: ReactNode }) {
     // data-mode is rewritten by the boot script before paint, hence suppressHydrationWarning.
     <html lang="en" className="dark" data-mode={sidebarConfig.defaultMode ?? "expanded"} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: getSidebarBootScript(sidebarConfig.storageKey) }} />
+        <script dangerouslySetInnerHTML={{ __html: getAppearanceBootScript(sidebarConfig.appearance, sidebarConfig.scheme ?? "dark", sidebarConfig.storageKey, sidebarConfig.defaultMode) }} />
         <HeadContent />
       </head>
       <body>
+        <a href="#main-content" className="sidebar-skip-link">Skip to content</a>
         {children}
         <Scripts />
       </body>

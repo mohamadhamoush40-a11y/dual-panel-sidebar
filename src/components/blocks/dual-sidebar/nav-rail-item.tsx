@@ -4,11 +4,13 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 
 import { safeHref } from "./safe-href";
+import { NavIcon } from "./appearance/icon-provider";
+import { useSidebarDirection } from "./use-sidebar-direction";
 import { useSidebarHover, useSidebarMode } from "./sidebar-mode-context";
-import type { NavIconComponent } from "./types";
+import type { IconRef } from "./types";
 
 export const railRowClass = cn(
-  "relative flex h-8 items-center rounded-lg text-sm text-sidebar-foreground/80 outline-hidden transition-colors motion-reduce:transition-none",
+  "sidebar-nav-row relative flex h-8 items-center rounded-lg text-sm text-sidebar-foreground/80 outline-hidden transition-colors motion-reduce:transition-none",
   "hover:bg-sidebar-accent hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring",
   "rail-open:mx-2 rail-open:gap-2.5 rail-open:px-2",
   "rail-closed:mx-3 rail-closed:w-8 rail-closed:justify-center",
@@ -23,12 +25,13 @@ export function NavRailItem({
 }: {
   label: string;
   href: string;
-  icon?: NavIconComponent | undefined;
+  icon?: IconRef | undefined;
   active: boolean;
 }) {
   const { Link } = useSidebarMode().config.router;
   const { railOpen } = useSidebarHover();
   const [tip, setTip] = useState(false);
+  const direction = useSidebarDirection();
 
   return (
     <Tooltip open={tip && !railOpen} onOpenChange={setTip}>
@@ -40,20 +43,20 @@ export function NavRailItem({
           className={cn(
             railRowClass,
             active &&
-              "bg-sidebar-primary-soft text-sidebar-primary hover:bg-sidebar-primary-soft hover:text-sidebar-primary",
+              "sidebar-active bg-sidebar-primary-soft text-sidebar-primary hover:bg-sidebar-primary-soft hover:text-sidebar-primary",
           )}
         >
           {active && (
             <span
               aria-hidden
-              className="absolute inset-y-1 start-0 w-0.5 rounded-full bg-sidebar-indicator rail-closed:-start-1"
+              className="sidebar-indicator absolute inset-y-1 start-0 w-0.5 rounded-full bg-sidebar-indicator rail-closed:-start-1"
             />
           )}
-          {Icon && <Icon className="size-4 shrink-0" strokeWidth={1.5} />}
+          {Icon && <NavIcon icon={Icon} />}
           <span className="truncate whitespace-nowrap rail-closed:hidden">{label}</span>
         </Link>
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side={direction === "rtl" ? "left" : "right"}>{label}</TooltipContent>
     </Tooltip>
   );
 }

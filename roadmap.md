@@ -2,7 +2,9 @@
 
 Done: tokens, config (8 modules), router adapter, route matching, mode provider + boot script, rail, mode switcher, panel + filter, header, mobile sheet, demo pages.
 
-Open:
-- Appearance contract (Phase 2b / Prompt A: appearance types, tokens, codec, icon provider) — next M1 step.
-- RTL pass and keyboard-only a11y audit (Phase 7–8).
-- Decisions waiting on the user (§10): Q1 target project, Q3 collapsed-mode switcher icon (using PanelLeftClose for now), Q7 light mode needed.
+In progress:
+- Appearance contract: types, tokens, codec, scoped provider, shared boot, semantic icons.
+- RTL pass, mobile flow, keyboard audit, reduced motion and regression tests.
+- M1 verification: first paint, persistence, zero overlay layout shift and clean console.
+
+Defaults: continue in this showcase project, keep PanelLeftClose for collapsed mode, support light tokens while retaining the dark Counta default. Studio remains M3.

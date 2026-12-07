@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { safeHref } from "./safe-href";
+import { NavIcon } from "./appearance/icon-provider";
 import { useSidebarMode } from "./sidebar-mode-context";
 import type { NavModule } from "./types";
 
@@ -8,11 +9,11 @@ export function NavModuleCard({ module }: { module: NavModule }) {
   const { Link } = useSidebarMode().config.router;
   const Icon = module.icon;
   return (
-    <div className="flex items-center gap-2.5">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-sidebar-primary-border bg-sidebar-primary-soft text-sidebar-primary">
-        <Icon className="size-4" strokeWidth={1.5} />
+    <div className="sidebar-module-card flex items-center gap-2.5">
+      <span className="sidebar-module-tile flex size-8 shrink-0 items-center justify-center rounded-lg border border-sidebar-primary-border bg-sidebar-primary-soft text-sidebar-primary">
+        <NavIcon icon={Icon} />
       </span>
-      <span className="min-w-0 flex-1 truncate text-sm font-semibold text-sidebar-foreground">{module.label}</span>
+      <span className="sidebar-heading min-w-0 flex-1 truncate text-sm font-semibold text-sidebar-foreground">{module.label}</span>
       <Link
         to={safeHref(module.cardHref ?? module.href)}
         aria-label={`Open ${module.label}`}
