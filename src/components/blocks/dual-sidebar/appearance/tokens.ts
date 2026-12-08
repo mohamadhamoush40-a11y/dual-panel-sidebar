@@ -67,7 +67,7 @@ export function appearanceToCssVars(input: SidebarAppearance, scheme: Scheme): R
     '--sidebar-item-h': `${{ compact: 28, default: 32, comfortable: 36 }[a.density]}px`, '--header-height': `${a.headerHeight}px`, '--radius': `${RADII[a.radius]}rem`,
     '--sidebar-item-radius': a.itemRadius === 'inherit' ? 'max(0px, calc(var(--radius) - 2px))' : { none: '0px', sm: '2px', md: '6px', lg: '8px', full: '999px' }[a.itemRadius],
     '--sidebar-indicator-w': `${a.indicatorWidth}px`, '--sidebar-icon-size': `${a.iconSize}px`, '--sidebar-icon-stroke': String(a.iconStroke),
-    '--font-sans': fontFamily(a.font), '--font-heading': a.fontHeading === 'inherit' ? 'var(--font-sans)' : fontFamily(a.fontHeading),
+    '--sidebar-font-family': fontFamily(a.font), '--font-heading': a.fontHeading === 'inherit' ? 'var(--font-sans)' : fontFamily(a.fontHeading),
     '--sidebar-blur': `${translucent ? a.blur : 0}px`, '--sidebar-duration': `${{ off: 0, fast: 120, default: 200, slow: 300 }[a.motion]}ms`,
     '--sidebar-overlay-shadow': a.overlayShadow === 'none' ? 'none' : `0 8px ${{ sm: 8, md: 18, lg: 30 }[a.overlayShadow]}px oklch(0 0 0 / 30%)`,
   });

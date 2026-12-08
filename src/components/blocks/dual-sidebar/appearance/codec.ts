@@ -8,7 +8,7 @@ export function normalize(input: Partial<SidebarAppearance> = {}): SidebarAppear
   const values = input as Record<string, unknown>;
   for (const [key, options] of enumEntries) {
     const value = values[key];
-    if ((options as readonly unknown[]).includes(value)) result[key] = value;
+    if ((options as readonly unknown[]).includes(value) && !(key === 'theme' && value === 'custom')) result[key] = value;
   }
   for (const [key, [min, max, step]] of sliderEntries) {
     const value = values[key];

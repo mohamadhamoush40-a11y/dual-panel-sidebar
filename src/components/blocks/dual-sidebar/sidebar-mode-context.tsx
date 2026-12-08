@@ -13,9 +13,7 @@ import {
 import { DEFAULT_STORAGE_KEY, isSidebarMode } from "./boot";
 import { sidebarModeReducer } from "./sidebar-mode-reducer";
 import type { SidebarConfig, SidebarMode } from "./types";
-
-const OPEN_DELAY = 120;
-const CLOSE_DELAY = 200;
+import { useSidebarAppearance } from "./appearance/appearance-context";
 
 type ModeCtx = {
   config: SidebarConfig;
@@ -55,7 +53,8 @@ export function SidebarModeProvider({
   config: SidebarConfig;
   children: ReactNode;
 }) {
-  const defaultMode = config.defaultMode ?? "expanded";
+  const { appearance } = useSidebarAppearance();
+  const defaultMode = config.defaultMode ?? appearance.defaultMode;
   const storageKey = config.storageKey ?? DEFAULT_STORAGE_KEY;
 
   // Initial state mirrors <html data-mode> set by the boot script, so no mode swap after paint.
@@ -68,6 +67,17 @@ export function SidebarModeProvider({
   const [noHover, setNoHover] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pointerInside = useRef(false);
+  const behavior = useRef(appearance);
+  behavior.current = appearance;
+  const pathname = config.router.usePathname();
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    if (previousPath.current !== pathname && behavior.current.closeOnNavigate) {
+      clearTimer();
+      dispatch({ type: "ESC" });
+    }
+    previousPath.current = pathname;
+  }, [pathname]);
 
   const clearTimer = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -148,13 +158,13 @@ export function SidebarModeProvider({
         pointerInside.current = true;
         if (!hoverEnabledRef.current) return;
         clearTimer();
-        timer.current = setTimeout(() => dispatch({ type: "TIMER_OPEN" }), OPEN_DELAY);
+        timer.current = setTimeout(() => dispatch({ type: "TIMER_OPEN" }), behavior.current.hoverOpenDelay);
       },
       pointerLeave: () => {
         pointerInside.current = false;
         if (!hoverEnabledRef.current || locksRef.current > 0) return;
         clearTimer();
-        timer.current = setTimeout(() => dispatch({ type: "TIMER_CLOSE" }), CLOSE_DELAY);
+        timer.current = setTimeout(() => dispatch({ type: "TIMER_CLOSE" }), behavior.current.hoverCloseDelay);
       },
       // A click on the resting rail must land where it started, so cancel a pending open.
       pointerDown: () => {
@@ -178,7 +188,7 @@ export function SidebarModeProvider({
         dispatch({ type: "UNLOCK" });
         if (locksRef.current <= 1 && !pointerInside.current) {
           clearTimer();
-          timer.current = setTimeout(() => dispatch({ type: "TIMER_CLOSE" }), CLOSE_DELAY);
+          timer.current = setTimeout(() => dispatch({ type: "TIMER_CLOSE" }), behavior.current.hoverCloseDelay);
         }
       },
     }),

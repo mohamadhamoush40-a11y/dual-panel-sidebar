@@ -9,6 +9,8 @@ import { NavPanelBody } from "./nav-panel";
 import { useSidebarMode, useSidebarPathname } from "./sidebar-mode-context";
 import { matchesPrefix, useActiveRoute } from "./use-active-route";
 import type { NavModule } from "./types";
+import { NavIcon } from "./appearance/icon-provider";
+import { useSidebarDirection } from "./use-sidebar-direction";
 
 /** Phones: a left sheet with modules (level 1) and the chosen module's items (level 2). */
 export function MobileNav() {
@@ -16,6 +18,7 @@ export function MobileNav() {
   const pathname = useSidebarPathname();
   const { activeModule, activeItem } = useActiveRoute(config.modules, pathname);
   const isMobile = useIsMobile();
+  const direction = useSidebarDirection();
   const [open, setOpen] = useState(false);
   const [drill, setDrill] = useState<NavModule | null>(null);
 
@@ -40,7 +43,7 @@ export function MobileNav() {
       >
         <Menu className="size-5" strokeWidth={1.5} />
       </SheetTrigger>
-      <SheetContent side="left" className="flex w-72 flex-col gap-0 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground">
+      <SheetContent side={direction === "rtl" ? "right" : "left"} aria-describedby={undefined} className="flex w-72 flex-col gap-0 border-sidebar-border bg-sidebar p-0 text-sidebar-foreground motion-reduce:animate-none motion-reduce:transition-none">
         <SheetTitle className="sr-only">Menu</SheetTitle>
         {drill ? (
           <>
@@ -70,7 +73,7 @@ export function MobileNav() {
                         onClick={() => setDrill(m)}
                         className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent"
                       >
-                        <m.icon className="size-4" strokeWidth={1.5} />
+                        <NavIcon icon={m.icon} />
                         <span className="flex-1 text-start">{m.label}</span>
                         <ChevronRight className="size-4 text-sidebar-foreground/50 rtl:-scale-x-100" />
                       </button>

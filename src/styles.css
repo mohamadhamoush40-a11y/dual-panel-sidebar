@@ -77,7 +77,7 @@
   --color-sidebar-primary-soft: var(--sidebar-primary-soft);
   --color-sidebar-primary-border: var(--sidebar-primary-border);
   --color-sidebar-indicator: var(--sidebar-indicator);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--sidebar-font-family, "Inter", ui-sans-serif, system-ui, sans-serif);
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
@@ -85,12 +85,12 @@
 :root {
   --header-height: 2.875rem;
   --brand-width: 6.75rem;
-  --rail-width: 3.5rem;
-  --rail-width-open: 14rem;
-  --panel-width: 14rem;
+  --rail-width: var(--sidebar-width-icon, 3.5rem);
+  --rail-width-open: var(--sidebar-width, 14rem);
+  --panel-width: var(--sidebar-panel-width, 14rem);
 }
 html[data-mode="expanded"] {
-  --rail-width: 14rem;
+  --rail-width: var(--sidebar-width, 14rem);
 }
 
 :root {
@@ -182,4 +182,39 @@ html[data-mode="expanded"] {
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* Appearance contract: root attributes and inherited tokens restyle existing markup. */
+.sidebar-skip-link { position: fixed; inset-inline-start: 12px; top: -80px; z-index: 100; padding: 8px 12px; border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); }
+.sidebar-skip-link:focus-visible { top: 8px; }
+.sidebar-nav-row { height: var(--sidebar-item-h, 32px); border-radius: var(--sidebar-item-radius, 8px); }
+.sidebar-nav-icon { width: var(--sidebar-icon-size, 16px); height: var(--sidebar-icon-size, 16px); }
+.sidebar-nav-icon * { stroke-width: var(--sidebar-icon-stroke, 1.5); }
+.sidebar-heading { font-family: var(--font-heading, var(--font-sans)); }
+.sidebar-section-label { text-transform: uppercase; }
+:where([data-labels="sentence"]) .sidebar-section-label { text-transform: none; }
+:where([data-labels="hidden"]) .sidebar-section-label { display: none; }
+.sidebar-indicator { width: var(--sidebar-indicator-w, 2px); }
+:where([data-indicator="none"], [data-indicator="pill"]) .sidebar-indicator { display: none; }
+:where([data-indicator="pill"]) .sidebar-active { border-radius: 999px; }
+:where([data-indicator="dot"]) .sidebar-indicator { width: 4px; height: 4px; top: calc(50% - 2px); bottom: auto; border-radius: 50%; }
+:where([data-indicator="bar-inner"]) .sidebar-indicator { inset-inline-start: 0; }
+:where([data-indicator="bar-edge"]) .sidebar-indicator { inset-inline-start: -4px; border-radius: 0; }
+:where([data-menu-accent="subtle"]) .sidebar-active { background: var(--sidebar-accent); color: var(--sidebar-foreground); }
+:where([data-menu-accent="bold"]) .sidebar-active { background: var(--sidebar-primary); color: var(--sidebar-primary-foreground); }
+:where([data-menu-accent="bold"]) .sidebar-active .sidebar-indicator { background: var(--sidebar-primary-foreground); }
+:where([data-external-arrow="false"]) .sidebar-external-arrow { display: none; }
+:where([data-module-card="hidden"]) .sidebar-module-header { display: none; }
+:where([data-module-card="compact"]) .sidebar-module-tile { width: 24px; height: 24px; border: 0; background: transparent; }
+:where([data-module-card="compact"]) .sidebar-module-caption { display: none; }
+:where([data-panel="off"]) .sidebar-panel { display: none; }
+.sidebar-surface { backdrop-filter: blur(var(--sidebar-blur, 0px)); }
+.sidebar-rail-overlay[data-overlay-open="true"] { box-shadow: var(--sidebar-overlay-shadow); }
+html[data-ready="true"] .sidebar-rail-gap, html[data-ready="true"] .sidebar-rail-overlay { transition-duration: var(--sidebar-duration, 200ms); }
+:where([data-variant="floating"]) .sidebar-surface { margin: 8px; border: 1px solid var(--sidebar-border); border-radius: var(--radius); }
+:where([data-variant="floating"]) .sidebar-rail-overlay { inset-block: 0; }
+:where([data-variant="inset"]) #main-content { margin: 8px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+:where([data-motion="off"]) .sidebar-nav-row, :where([data-motion="off"]) .sidebar-panel-body { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-rail-gap, .sidebar-rail-overlay, .sidebar-panel-body { transition: none !important; animation: none !important; }
 }

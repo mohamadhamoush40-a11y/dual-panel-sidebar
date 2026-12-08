@@ -15,7 +15,7 @@ function bySection(modules: NavModule[]) {
 }
 
 const sectionLabel =
-  "px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap text-sidebar-foreground/60 rail-closed:hidden";
+  "sidebar-section-label px-4 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-wider whitespace-nowrap text-sidebar-foreground/60 rail-closed:hidden";
 
 /**
  * The layout gap keeps the resting width (html[data-mode]); only the inner container grows when
@@ -38,9 +38,10 @@ export function NavRail() {
     <div
       data-rail
       data-hover-open={hover.hoverOpen ? "true" : "false"}
-      className="relative hidden w-(--rail-width) shrink-0 in-data-[ready=true]:transition-[width] in-data-[ready=true]:duration-200 ease-out motion-reduce:transition-none md:block"
+      className="sidebar-rail-gap relative hidden w-(--rail-width) shrink-0 in-data-[ready=true]:transition-[width] in-data-[ready=true]:duration-200 ease-out motion-reduce:transition-none md:block"
     >
       <div
+        data-overlay-open={hover.hoverOpen ? "true" : "false"}
         onPointerEnter={hover.pointerEnter}
         onPointerLeave={hover.pointerLeave}
         onFocus={(e) => {
@@ -53,10 +54,9 @@ export function NavRail() {
         }}
         onKeyDown={onKeyDown}
         className={cn(
-          "absolute inset-y-0 start-0 z-30 flex w-(--rail-width) flex-col overflow-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground",
+          "sidebar-surface sidebar-rail-overlay absolute inset-y-0 start-0 z-30 flex w-(--rail-width) flex-col overflow-hidden border-e border-sidebar-border bg-sidebar text-sidebar-foreground",
           "in-data-[ready=true]:transition-[width] in-data-[ready=true]:duration-200 ease-out motion-reduce:transition-none",
           "rail-open:w-(--rail-width-open)",
-          hover.hoverOpen && "shadow-xl shadow-black/30",
         )}
       >
         <nav aria-label="Modules" className="flex-1 overflow-x-hidden overflow-y-auto pb-2 [scrollbar-width:thin]">

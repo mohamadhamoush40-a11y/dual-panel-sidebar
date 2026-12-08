@@ -51,7 +51,16 @@ export function SidebarModeSwitcher() {
         align="start"
         className="w-(--radix-popover-trigger-width) min-w-48 border-sidebar-border bg-sidebar p-1 text-sidebar-foreground"
       >
-        <div role="menu" aria-label="Sidebar mode">
+        <div role="menu" aria-label="Sidebar mode" onKeyDown={(e) => {
+          const buttons = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('button'));
+          const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+          let next: number | undefined;
+          if (e.key === "ArrowDown") next = (current + 1) % buttons.length;
+          if (e.key === "ArrowUp") next = (current - 1 + buttons.length) % buttons.length;
+          if (e.key === "Home") next = 0;
+          if (e.key === "End") next = buttons.length - 1;
+          if (next !== undefined) { e.preventDefault(); buttons[next]?.focus(); }
+        }}>
           {OPTIONS.map((o) => (
             <button
               key={o.mode}

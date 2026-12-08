@@ -1,10 +1,11 @@
 # Roadmap — Dual sidebar M1 (core shell)
 
-Done: tokens, config (8 modules), router adapter, route matching, mode provider + boot script, rail, mode switcher, panel + filter, header, mobile sheet, demo pages.
+M1 complete:
+- Core shell, 8-module config, routing adapter, grouped panel/filter and mobile navigation.
+- Appearance contract: normalized presets, codec, contrast guard, scoped provider, shared boot and semantic Lucide icons.
+- Keyboard mode picker, skip link, hotkey, RTL desktop/mobile and reduced motion.
+- Verified saved settings and corruption recovery, zero hover-overlay layout shift, clean browser console and 233 passing regression tests.
 
-In progress:
-- Appearance contract: types, tokens, codec, scoped provider, shared boot, semantic icons.
-- RTL pass, mobile flow, keyboard audit, reduced motion and regression tests.
-- M1 verification: first paint, persistence, zero overlay layout shift and clean console.
+Later milestones (not part of M1): M2 hardening and P1 enhancements; M3 Studio with visible appearance controls and additional icon libraries.
 
 Defaults: continue in this showcase project, keep PanelLeftClose for collapsed mode, support light tokens while retaining the dark Counta default. Studio remains M3.

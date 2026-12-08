@@ -38,3 +38,6 @@ use the editor.
 - Colors come from `--sidebar-*` tokens in styles.css (incl. `--sidebar-primary-soft`, `--sidebar-primary-border`, `--sidebar-indicator`); no hex in components.
 - Rail opens on keyboard focus only (`:focus-visible`), never pointer focus: opening reflows items between mousedown and mouseup and swallows clicks.
 - Mode state machine is the pure `sidebarModeReducer`; tests in src/test/dual-sidebar.test.ts.
+- Appearance is normalized and versioned in `appearance/`; root attributes and inherited tokens control presentation, while mode behavior uses the same normalized delays. This keeps presets portable without component rewrites.
+- Public `getSidebarBootScript` and `getAppearanceBootScript` share the full appearance boot runtime; local appearance providers never persist or overwrite document tokens, to isolate future Studio previews.
+- Menu icons use semantic keys resolved by `NavIcon`; Lucide is the bundled fallback and alternate icon maps can be injected through `IconProvider`, to keep navigation configuration library-independent.
