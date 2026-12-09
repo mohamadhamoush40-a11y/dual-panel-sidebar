@@ -18,6 +18,7 @@ import {
   getAppearanceBootScript,
   sidebarConfig,
 } from "../components/blocks/dual-sidebar";
+import { AppearanceCustomizer } from "../components/demo/appearance-customizer";
 
 function NotFoundComponent() {
   return (
@@ -142,6 +143,7 @@ function RootComponent() {
       <DualSidebarShell
         config={sidebarConfig}
         switcher={<OrgBranchSwitcher org="Mohamad Almoustafa Trading" branch="All branches" />}
+        actions={<AppearanceCustomizer />}
       >
         <Outlet />
       </DualSidebarShell>

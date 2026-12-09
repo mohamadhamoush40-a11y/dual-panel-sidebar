@@ -1,0 +1,3 @@
+import { IconBook, IconBuildingFactory2, IconCash, IconChartBar, IconCircleCheck, IconFileText, IconLayoutGrid, IconListTree, IconLock, IconPackages, IconScale, IconScript, IconSettings, IconShoppingCart, IconTrendingDown, IconTruck, IconUsers } from "@tabler/icons-react";
+import type { NavIconComponent } from "../../types";
+export const TABLER_ICONS: Record<string, NavIconComponent> = { dashboard: IconLayoutGrid, ledger: IconBook, cart: IconShoppingCart, truck: IconTruck, boxes: IconPackages, factory: IconBuildingFactory2, reports: IconChartBar, approvals: IconCircleCheck, settings: IconSettings, tree: IconListTree, document: IconFileText, users: IconUsers, cash: IconCash, depreciation: IconTrendingDown, lock: IconLock, scale: IconScale, statement: IconScript };

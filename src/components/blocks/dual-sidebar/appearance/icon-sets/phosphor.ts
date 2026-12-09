@@ -1,0 +1,3 @@
+import { BookOpen, ChartBar, CheckCircle, Factory, FileText, Gear, Lock, Money, Package, Scales, Scroll, ShoppingCart, SquaresFour, TrendDown, TreeStructure, Truck, Users } from "@phosphor-icons/react";
+import type { NavIconComponent } from "../../types";
+export const PHOSPHOR_ICONS: Record<string, NavIconComponent> = { dashboard: SquaresFour, ledger: BookOpen, cart: ShoppingCart, truck: Truck, boxes: Package, factory: Factory, reports: ChartBar, approvals: CheckCircle, settings: Gear, tree: TreeStructure, document: FileText, users: Users, cash: Money, depreciation: TrendDown, lock: Lock, scale: Scales, statement: Scroll };
