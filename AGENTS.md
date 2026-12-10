@@ -41,3 +41,5 @@ use the editor.
 - Appearance is normalized and versioned in `appearance/`; root attributes and inherited tokens control presentation, while mode behavior uses the same normalized delays. This keeps presets portable without component rewrites.
 - Public `getSidebarBootScript` and `getAppearanceBootScript` share the full appearance boot runtime; local appearance providers never persist or overwrite document tokens, to isolate future Studio previews.
 - Menu icons use semantic keys resolved by `NavIcon`; Lucide is the bundled fallback and alternate icon maps can be injected through `IconProvider`, to keep navigation configuration library-independent.
+- The appearance Customize panel lives in src/components/demo (demo-only, outside the block); it changes looks only through useSidebarAppearance so the block stays panel-free.
+- Extra icon sets (Tabler, Phosphor) are loaded on demand from appearance/icon-sets so the Lucide default keeps the first load small.
